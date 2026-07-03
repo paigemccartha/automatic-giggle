@@ -16,8 +16,8 @@ Phase 1 targets **Apple TV** first; the backend is platform-agnostic so Roku and
 ## Status
 
 - [x] M1 — Backend skeleton: auth, device pairing, schema, tests, CI
-- [ ] M2 — tvOS static frame rendering
-- [ ] M3 — Art API integration
-- [ ] M4 — iOS companion app + photo sync
+- [ ] M2 — tvOS static frame rendering (needs a macOS/Xcode session)
+- [x] M3 — Art API integration: Met/AIC/Smithsonian/Rijksmuseum/Unsplash adapters, unified search/detail/image routes, image caching (server-side resizing still TODO)
+- [ ] M4 — iOS companion app + photo sync (needs a macOS/Xcode session)
 - [ ] M5 — StoreKit2 subscriptions + entitlements
 - [ ] M6 — Admin dashboard + presets

@@ -45,7 +45,9 @@ src/
   modules/
     auth/                # signup/login/me, scrypt password hashing
     devices/              # pairing-code device linking (tvOS <-> iOS companion)
+    art-sources/           # unified Met/AIC/Smithsonian/Rijksmuseum/Unsplash search + image cache
 drizzle/               # generated SQL migrations (checked in)
+scripts/               # one-off scripts not part of the app or test suite
 test/                  # Vitest integration tests (via app.inject())
 ```
 
@@ -54,3 +56,4 @@ test/                  # Vitest integration tests (via app.inject())
 - Device pairing avoids typing credentials on a tvOS remote: the Apple TV app calls `POST /devices/pair/start` to get a short-lived 6-digit code, the already-logged-in iOS companion submits it via `POST /devices/pair/complete` to link the device to the account.
 - Password hashing uses Node's built-in `crypto.scrypt` (no extra dependency, no native binary).
 - Auth uses per-user JWTs (`JWT_SECRET`); the admin dashboard will use a separate `ADMIN_JWT_SECRET`/audience once `admin-dashboard` is built out (M6).
+- Art sources: `GET /api/v1/art/search?q=&source=&page=`, `GET /api/v1/art/:source/:id`, `GET /api/v1/art/:source/:id/image` — see `src/modules/art-sources/README.md` for adapter details, API key env vars, and image-caching notes.
